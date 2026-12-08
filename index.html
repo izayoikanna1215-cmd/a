@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Godfield Friends｜身内対戦ロビー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="backdrop"></div>
+<main class="shell">
+  <header class="top"><div class="brand-mark">G</div><div><div class="eyebrow">PRIVATE CARD BATTLE</div><h1>GODFIELD <span>FRIENDS</span></h1></div><div class="online"><i></i> ONLINE LOBBY</div></header>
+  <section id="home" class="panel home">
+    <div class="ornament">✦　✧　✦</div><p class="eyebrow center">YOUR PRIVATE BATTLE ROOM</p>
+    <h2>仲間と、神々の戦場へ。</h2>
+    <p class="sub">部屋を作るか、合言葉を入力して参加しよう。</p>
+    <label>プレイヤー名<input id="playerName" maxlength="12" placeholder="名前（12文字まで）"></label>
+    <div class="actions">
+      <button class="primary" id="createBtn">部屋を作る <span>✦</span></button>
+      <div class="joinbox"><input id="roomCode" maxlength="5" placeholder="合言葉"><button class="secondary" id="joinBtn">参加する</button></div>
+    </div>
+    <p id="homeError" class="error"></p>
+    <div class="ruleline"><span>2〜9 PLAYERS</span><span>・</span><span>PRIVATE ROOM</span><span>・</span><span>PC / MOBILE</span></div>
+  </section>
+
+  <section id="lobby" class="panel hidden">
+    <div class="lobby-head"><div><p class="eyebrow">WAITING ROOM</p><h2>対戦準備</h2></div><button id="leaveBtn" class="textbtn">退出する ↗</button></div>
+    <div class="roomcode"><div><small>ROOM PASSWORD</small><strong id="codeDisplay">-----</strong></div><button id="copyBtn" class="secondary small">コピー</button></div>
+    <div class="lobby-grid">
+      <div class="players-area"><div class="section-title">参加プレイヤー <span id="playerCount">0 / 9</span></div><div id="players" class="players"></div></div>
+      <aside class="settings">
+        <div class="section-title">対戦設定</div>
+        <label>対戦形式<select id="modeSelect"><option value="free">個人戦</option><option value="team">チーム戦</option></select></label>
+        <div class="hint">部屋主が対戦形式を変更できます。チーム戦では各自A/Bを選べます。</div>
+        <div class="divider"></div>
+        <button id="readyBtn" class="primary wide">準備完了にする</button>
+        <button id="startBtn" class="gold wide hidden">対戦を開始</button>
+        <p id="lobbyError" class="error"></p>
+      </aside>
+    </div>
+    <div class="bottom-note">最大9人まで参加可能 ・ 全員が準備完了になると開始できます</div>
+  </section>
+  <section id="game" class="panel hidden">
+    <p class="eyebrow center">BATTLE CONNECTION</p><h2 class="center">ロビー接続テスト完了！</h2>
+    <p class="sub center">全員の端末に開始通知が届きました。ここにカードバトル画面を実装していきます。</p>
+    <div id="gameMessage" class="game-message"></div>
+    <button id="backLobby" class="secondary">待機画面へ戻る</button>
+  </section>
+  <footer>UNOFFICIAL PRIVATE PROJECT <span>◆</span> NOT AFFILIATED WITH THE ORIGINAL GAME</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+</body></html>
